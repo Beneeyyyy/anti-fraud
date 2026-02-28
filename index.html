@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCRM Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Header - Sticky -->
+    <header class="bg-white shadow-sm px-6 py-4 sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="flex-shrink-0">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#6366F1" />
+                    <path d="M16 8L20 12L16 16L12 12L16 8Z" fill="white" />
+                    <path d="M12 16L16 20L12 24L8 20L12 16Z" fill="white" opacity="0.7" />
+                    <path d="M20 16L24 20L20 24L16 20L20 16Z" fill="white" opacity="0.7" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-semibold text-gray-800">SmartCRM Pro</h1>
+                <p class="text-xs text-gray-500">POS + CRM + AI Sales Intelligence</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar - Sticky -->
+    <div class="px-6 pt-4 bg-gray-100 sticky top-[72px] z-40 pb-4">
+        <nav class="bg-gray-200 rounded-xl shadow-sm overflow-hidden">
+            <div class="flex justify-between items-center">
+                <button onclick="showContent(1)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                    </svg>
+                </button>
+                <button onclick="showContent(2)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                </button>
+                <button onclick="showContent(3)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                </button>
+                <button onclick="showContent(4)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                </button>
+                <button onclick="showContent(5)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                </button>
+                <button onclick="showContent(6)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                </button>
+                <button onclick="showContent(7)"
+                    class="nav-btn flex-1 py-4 hover:bg-gray-300 transition-colors text-gray-600 flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Content Area -->
+    <main class="px-6 pb-6">
+        <div id="content-display"
+            class="bg-white rounded-lg shadow-sm p-16 text-center min-h-[300px] flex items-center justify-center">
+            <p class="text-gray-400 text-lg">Pilih menu di atas</p>
+        </div>
+    </main>
+
+    <!-- Load Page Components -->
+    <script src="pages/dashboard.js"></script>
+    <script src="pages/sales.js"></script>
+    <script src="pages/customers.js"></script>
+    <script src="pages/geolocation.js"></script>
+    <script src="pages/analytics.js"></script>
+    <script src="pages/messages.js"></script>
+    <script src="pages/more.js"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
