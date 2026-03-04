@@ -3,220 +3,223 @@ const DashboardPage = {
     render: () => {
         return `
             <div class="w-full space-y-6 text-left">
+                <!-- Header -->
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Dashboard Overview</h2>
+                    <p class="text-sm text-gray-500">Real-time insights on sales & revenue</p>
+                </div>
+
                 <!-- Stats Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div class="bg-blue-500 text-white p-6 rounded-xl text-left">
+                    <div class="bg-white border border-gray-200 p-5 rounded-lg">
                         <div class="flex justify-between items-start mb-3">
-                            <p class="text-xs opacity-90">Total Revenue</p>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-70">
+                            <p class="text-xs text-gray-500">Total Penjualan</p>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
                                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                                 <polyline points="17 6 23 6 23 12"></polyline>
                             </svg>
                         </div>
-                        <h3 class="text-3xl font-bold mb-1">Rp 7.08M</h3>
-                        <p class="text-xs opacity-75">+12% from last month</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Rp 22.998.484</h3>
+                        <p class="text-xs text-green-600">+4.3% vs last period</p>
                     </div>
-                    <div class="bg-green-500 text-white p-6 rounded-xl text-left">
+                    <div class="bg-white border border-gray-200 p-5 rounded-lg">
                         <div class="flex justify-between items-start mb-3">
-                            <p class="text-xs opacity-90">Total Customers</p>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-70">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                <circle cx="9" cy="7" r="4" />
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                            </svg>
-                        </div>
-                        <h3 class="text-3xl font-bold mb-1">12</h3>
-                        <p class="text-xs opacity-75">+2 active, 2 dormant</p>
-                    </div>
-                    <div class="bg-purple-500 text-white p-6 rounded-xl text-left">
-                        <div class="flex justify-between items-start mb-3">
-                            <p class="text-xs opacity-90">WhatsApp Campaigns</p>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-70">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-3xl font-bold mb-1">5</h3>
-                        <p class="text-xs opacity-75">78 conversions total</p>
-                    </div>
-                    <div class="bg-orange-500 text-white p-6 rounded-xl text-left">
-                        <div class="flex justify-between items-start mb-3">
-                            <p class="text-xs opacity-90">Avg. CLV</p>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-70">
-                                <line x1="18" y1="20" x2="18" y2="10" />
-                                <line x1="12" y1="20" x2="12" y2="4" />
-                                <line x1="6" y1="20" x2="6" y2="14" />
-                            </svg>
-                        </div>
-                        <h3 class="text-3xl font-bold mb-1">Rp 1.14M</h3>
-                        <p class="text-xs opacity-75">Per customer lifetime</p>
-                    </div>
-                </div>
-
-                <!-- Main Features -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div onclick="showContent(2)" class="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
-                                <circle cx="9" cy="21" r="1" />
-                                <circle cx="20" cy="21" r="1" />
-                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-800 mb-2">POS Terminal</h4>
-                                <p class="text-sm text-gray-600">Process sales and automatically send receipts via WhatsApp. Customer data is saved to CRM.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onclick="showContent(3)" class="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                <circle cx="9" cy="7" r="4" />
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-800 mb-2">Customer Database</h4>
-                                <p class="text-sm text-gray-600">View and segment customers by purchase behavior, frequency, and transaction value.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onclick="showContent(4)" class="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                <circle cx="12" cy="10" r="3" />
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-800 mb-2">Geolocation Map</h4>
-                                <p class="text-sm text-gray-600">Visualize customer distribution and identify expansion opportunities by location.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div onclick="showContent(5)" class="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
-                                <line x1="18" y1="20" x2="18" y2="10" />
-                                <line x1="12" y1="20" x2="12" y2="4" />
-                                <line x1="6" y1="20" x2="6" y2="14" />
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-800 mb-2">AI Analytics</h4>
-                                <p class="text-sm text-gray-600">Product analytics, market basket analysis, and AI-powered sales recommendations.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onclick="showContent(6)" class="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-800 mb-2">WhatsApp Marketing</h4>
-                                <p class="text-sm text-gray-600">Create targeted campaigns and track delivery, read rates, and conversions.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onclick="showContent(7)" class="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
+                            <p class="text-xs text-gray-500">Laba Bersih</p>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
                                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
                                 <polyline points="17 6 23 6 23 12"></polyline>
                             </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-800 mb-2">CLV Engine</h4>
-                                <p class="text-sm text-gray-600">Calculate customer lifetime value and identify high-value retention opportunities.</p>
-                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">Rp 10.090.711.4</h3>
+                        <p class="text-xs text-gray-500">Net profit margin</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 p-5 rounded-lg">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="text-xs text-gray-500">Juml. Transaksi</p>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                <line x1="1" y1="10" x2="23" y2="10"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">236</h3>
+                        <p class="text-xs text-gray-500">Avg. 47.6/hari</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 p-5 rounded-lg">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="text-xs text-gray-500">Fraud Alerts</p>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-1">12</h3>
+                        <p class="text-xs text-red-600">+2 critical high</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Bar Chart -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-base font-semibold text-gray-800 mb-4">Performa per Cabang</h3>
+                        <div style="height: 240px;">
+                            <canvas id="branchChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Pie Chart -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-base font-semibold text-gray-800 mb-4">Metode Pembayaran</h3>
+                        <div style="height: 240px;">
+                            <canvas id="paymentChart"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <!-- Key Features -->
-                <div class="bg-white border border-gray-200 p-6 rounded-xl">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                        </svg>
-                        Key Features
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-blue-50 p-4 rounded-lg">
-                            <div class="flex items-start gap-3 mb-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" class="flex-shrink-0">
-                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-                                    <line x1="12" y1="18" x2="12.01" y2="18" />
-                                </svg>
-                                <div>
-                                    <h5 class="font-semibold text-gray-800 mb-1">WhatsApp Receipt Automation</h5>
-                                    <p class="text-sm text-gray-600">Automatic receipt delivery and customer data capture via WhatsApp</p>
+                <!-- Branch Status Table -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="p-5 border-b border-gray-200">
+                        <h3 class="text-base font-semibold text-gray-800">Status Cabang</h3>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <!-- Jakarta -->
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                            <div class="flex items-center gap-3 min-w-0" style="flex: 0 0 280px;">
+                                <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-gray-800 text-sm truncate">Cabang Jakarta Pusat</p>
+                                    <p class="text-xs text-gray-500">Jakarta</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="bg-orange-50 p-4 rounded-lg">
-                            <div class="flex items-start gap-3 mb-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" class="flex-shrink-0">
-                                    <line x1="18" y1="20" x2="18" y2="10" />
-                                    <line x1="12" y1="20" x2="12" y2="4" />
-                                    <line x1="6" y1="20" x2="6" y2="14" />
-                                </svg>
-                                <div>
-                                    <h5 class="font-semibold text-gray-800 mb-1">AI Product Analytics</h5>
-                                    <p class="text-sm text-gray-600">Market basket analysis and intelligent bundling recommendations</p>
+                            <div class="flex items-center gap-4 ml-auto">
+                                <div class="text-right" style="min-width: 110px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Penjualan</p>
+                                    <p class="font-semibold text-gray-800 text-sm">Rp 4.376.200</p>
                                 </div>
+                                <div class="text-right" style="min-width: 70px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Transaksi</p>
+                                    <p class="font-semibold text-gray-800 text-sm">63</p>
+                                </div>
+                                <span class="px-3 py-1 text-xs font-semibold bg-red-500 text-white rounded whitespace-nowrap">AKTIF</span>
+                                <button class="px-3 py-1.5 text-xs font-medium bg-orange-100 text-orange-700 rounded hover:bg-orange-200 whitespace-nowrap">Lihat Detail</button>
                             </div>
                         </div>
-                        <div class="bg-green-50 p-4 rounded-lg">
-                            <div class="flex items-start gap-3 mb-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="flex-shrink-0">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                    <circle cx="9" cy="7" r="4" />
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                                </svg>
-                                <div>
-                                    <h5 class="font-semibold text-gray-800 mb-1">Smart Segmentation</h5>
-                                    <p class="text-sm text-gray-600">Automatic customer segmentation based on behavior and value</p>
+
+                        <!-- Bandung -->
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                            <div class="flex items-center gap-3 min-w-0" style="flex: 0 0 280px;">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-gray-800 text-sm truncate">Cabang Bandung</p>
+                                    <p class="text-xs text-gray-500">Bandung</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="bg-purple-50 p-4 rounded-lg">
-                            <div class="flex items-start gap-3 mb-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" class="flex-shrink-0">
-                                    <circle cx="12" cy="12" r="10" />
-                                    <polyline points="12 6 12 12 16 14" />
-                                </svg>
-                                <div>
-                                    <h5 class="font-semibold text-gray-800 mb-1">Campaign Automation</h5>
-                                    <p class="text-sm text-gray-600">Scheduled WhatsApp campaigns with performance tracking</p>
+                            <div class="flex items-center gap-4 ml-auto">
+                                <div class="text-right" style="min-width: 110px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Penjualan</p>
+                                    <p class="font-semibold text-gray-800 text-sm">Rp 4.826.508</p>
                                 </div>
+                                <div class="text-right" style="min-width: 70px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Transaksi</p>
+                                    <p class="font-semibold text-gray-800 text-sm">62</p>
+                                </div>
+                                <span class="px-3 py-1 text-xs font-semibold bg-red-500 text-white rounded whitespace-nowrap">AKTIF</span>
+                                <button class="px-3 py-1.5 text-xs font-medium bg-orange-100 text-orange-700 rounded hover:bg-orange-200 whitespace-nowrap">Lihat Detail</button>
                             </div>
                         </div>
-                        <div class="bg-pink-50 p-4 rounded-lg">
-                            <div class="flex items-start gap-3 mb-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" class="flex-shrink-0">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                    <circle cx="12" cy="10" r="3" />
-                                </svg>
-                                <div>
-                                    <h5 class="font-semibold text-gray-800 mb-1">Geolocation Intelligence</h5>
-                                    <p class="text-sm text-gray-600">Customer clustering and area-based expansion insights</p>
+
+                        <!-- Surabaya -->
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                            <div class="flex items-center gap-3 min-w-0" style="flex: 0 0 280px;">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-gray-800 text-sm truncate">Cabang Surabaya</p>
+                                    <p class="text-xs text-gray-500">Surabaya</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="bg-yellow-50 p-4 rounded-lg">
-                            <div class="flex items-start gap-3 mb-2">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" class="flex-shrink-0">
-                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                                    <polyline points="17 6 23 6 23 12"></polyline>
-                                </svg>
-                                <div>
-                                    <h5 class="font-semibold text-gray-800 mb-1">CLV Prediction</h5>
-                                    <p class="text-sm text-gray-600">Lifetime value calculation and retention strategy recommendations</p>
+                            <div class="flex items-center gap-4 ml-auto">
+                                <div class="text-right" style="min-width: 110px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Penjualan</p>
+                                    <p class="font-semibold text-gray-800 text-sm">Rp 3.968.680</p>
                                 </div>
+                                <div class="text-right" style="min-width: 70px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Transaksi</p>
+                                    <p class="font-semibold text-gray-800 text-sm">47</p>
+                                </div>
+                                <span class="px-3 py-1 text-xs font-semibold bg-red-500 text-white rounded whitespace-nowrap">AKTIF</span>
+                                <button class="px-3 py-1.5 text-xs font-medium bg-orange-100 text-orange-700 rounded hover:bg-orange-200 whitespace-nowrap">Perlu Review</button>
+                            </div>
+                        </div>
+
+                        <!-- Medan -->
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                            <div class="flex items-center gap-3 min-w-0" style="flex: 0 0 280px;">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-gray-800 text-sm truncate">Cabang Medan</p>
+                                    <p class="text-xs text-gray-500">Medan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 ml-auto">
+                                <div class="text-right" style="min-width: 110px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Penjualan</p>
+                                    <p class="font-semibold text-gray-800 text-sm">Rp 4.046.740</p>
+                                </div>
+                                <div class="text-right" style="min-width: 70px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Transaksi</p>
+                                    <p class="font-semibold text-gray-800 text-sm">41</p>
+                                </div>
+                                <span class="px-3 py-1 text-xs font-semibold bg-red-500 text-white rounded whitespace-nowrap">AKTIF</span>
+                                <button class="px-3 py-1.5 text-xs font-medium bg-orange-100 text-orange-700 rounded hover:bg-orange-200 whitespace-nowrap">Lihat Detail</button>
+                            </div>
+                        </div>
+
+                        <!-- Bali -->
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                            <div class="flex items-center gap-3 min-w-0" style="flex: 0 0 280px;">
+                                <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-gray-800 text-sm truncate">Cabang Bali</p>
+                                    <p class="text-xs text-gray-500">Denpasar</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 ml-auto">
+                                <div class="text-right" style="min-width: 110px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Penjualan</p>
+                                    <p class="font-semibold text-gray-800 text-sm">Rp 4.010.617</p>
+                                </div>
+                                <div class="text-right" style="min-width: 70px;">
+                                    <p class="text-xs text-gray-500 mb-0.5">Transaksi</p>
+                                    <p class="font-semibold text-gray-800 text-sm">46</p>
+                                </div>
+                                <span class="px-3 py-1 text-xs font-semibold bg-red-500 text-white rounded whitespace-nowrap">AKTIF</span>
+                                <button class="px-3 py-1.5 text-xs font-medium bg-orange-100 text-orange-700 rounded hover:bg-orange-200 whitespace-nowrap">Lihat Detail</button>
                             </div>
                         </div>
                     </div>
